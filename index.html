@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Proof &amp; Preflight · Store handbook</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color:#212e29; background:#faf8f0; font-size:100%; line-height:1.65 }
+  * { box-sizing:border-box }
+  body { max-width:70rem; margin:auto; padding:clamp(1rem,4vw,3.25rem) }
+  header { border-top:.38rem solid #245140; border-bottom:1px solid #a2afa4; padding:2.2rem 0 }
+  .version { color:#385846; font-weight:650; font-size:.85rem; letter-spacing:.035em }
+  h1,h2 { font-family:Georgia,serif; color:#163e2c; line-height:1.17; font-weight:normal }
+  h1 { max-width:18em; font-size:clamp(2.25rem, 6vw, 4.4rem); margin:.3em 0 }
+  h2 { font-size:clamp(1.6rem, 4vw, 2.4rem); margin:1.7em 0 .4em }
+  h3 { font-size:1.1rem; margin:1.25rem 0 .2rem }
+  p,li,dd { max-width:74ch }
+  p { margin:.4em 0 .95em }
+  .layout { display:grid; grid-template-columns:minmax(11rem,15rem) minmax(0,1fr); gap:clamp(1.75rem,5vw,5rem) }
+  nav { padding-top:1.8rem }
+  nav a { display:block; padding:.24rem 0 }
+  a { color:#105338; text-underline-offset:.18em }
+  a:focus-visible { outline:3px solid #963b1f; outline-offset:3px }
+  dt { font-weight:700; margin:1em 0 .1em }
+  dd { margin-left:0 }
+  ol,ul { padding-left:1.4rem }
+  li { margin:.4rem 0 }
+  code { overflow-wrap:anywhere; font-size:.94em; background:#e8ece3; padding:.05em .2em }
+  .signal { border-left:3px solid #aa5229; padding:.55rem .85rem; background:#f5ecdd }
+  figure { margin:1.5rem 0 } figure img { display:block; max-width:100%; height:auto; border:1px solid #afbaaf; border-radius:5px } figure figcaption { font-size:.93rem; color:#3c594a; margin-top:.4rem }
+  footer { border-top:1px solid #a2afa4; margin:2.5rem 0 1rem; padding-top:.75rem }
+  @media(max-width:48rem) { .layout { display:block } nav { columns:2; column-gap:1rem } nav strong { display:block; column-span:all } }
+  @media(max-width:25rem) { nav { columns:1 } }
+  @media print { nav { display:none } .layout { display:block } body { color:#000; background:white } h2,h3 { break-after:avoid } }
+</style>
+</head>
+<body>
+<header><span class="version">Version 0.1.0 · WooCommerce</span><h1>Print Proof &amp; Preflight</h1>
+<p>Store handbook for processing customer artwork on a fixed-size WooCommerce order line. Start with one synthetic order and keep the original file until you have compared the production download.</p></header>
+<div class="layout">
+<nav aria-label="Handbook contents"><strong>In this handbook</strong>
+<a href="#requirements">Host and storage</a><a href="#install">Install and rollback</a><a href="#setup">First print line</a>
+<a href="#check">Read the check</a><a href="#proof">Proof and release</a><a href="#support">Resolve an issue</a><a href="#privacy">Privacy and recovery</a><a href="#files">Version and notices</a></nav>
+<main>
+<section id="requirements"><h2>Prepare the store</h2>
+<p>Use a private, single-site staging store for your first installation. Choose a synthetic product, a customer account separate from staff and a separate staff account for production. Route test mail to a private sink. Take a database and filesystem backup before activating the extension.</p>
+<p>The plugin header requires WordPress 6.9, WooCommerce 10.8.1 and PHP 8.3 or later. Version 0.1.0 was tested on PHP 8.3 and 8.4 with HPOS enabled and disabled. Linux process limits and local analysis executables are additional requirements for file checks.</p>
+<p>Ask the host to reserve a local, writable directory outside every web document root and URL alias. Keep it inaccessible to other tenants. Limit both web and CLI process access to the plugin's required directory. Private order or proof endpoints must bypass shared page caches.</p>
+<p>Have the host create a dedicated local directory owned by the PHP worker with mode <code>0700</code>. Use an absolute, canonical path and keep it outside web aliases, WordPress and its content directory. In <code>wp-config.php</code> before WordPress loads, set <code>BPPF_PRIVATE_DIR</code> to that path. Example for a host that has already provisioned the named directory and programs:</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>define( 'BPPF_PRIVATE_DIR', '/srv/print-private/site-one' );
+define( 'BPPF_QPDF', '/usr/bin/qpdf' );
+define( 'BPPF_PRLIMIT', '/usr/bin/prlimit' );
+define( 'BPPF_PHP_CLI', '/usr/bin/php' );</code></pre>
+<p>Ask the host for the actual absolute paths. The raster worker needs a PHP CLI with GD and JPEG/PNG support. The Linux <code>prlimit</code> executable and PHP <code>proc_open</code> support bound the workers. PDF measurement requires a supported local qpdf with JSON v2 support. Keep the site's PHP and reverse-proxy upload limits sufficient for the chosen stock. The per-file maximum is 20 MiB and lower host limits still apply. Storage needs at least 80 MiB free for the local space check. That check cannot see separate quotas imposed on other applications or accounts.</p>
+</section>
+<section id="install"><h2>Install and roll back</h2>
+<ol><li>Unpack the outer download archive on your computer. Locate the installable WordPress plugin ZIP inside. Keep its accompanying documentation and notices.</li>
+<li>In WordPress admin open <strong>Plugins → Add New Plugin → Upload Plugin</strong>. Select the inner ZIP, choose <strong>Install Now</strong>, then <strong>Activate Plugin</strong>. WooCommerce must already be active. Administrators using WP-CLI can run <code>wp plugin install /absolute/path/to/bakerysoft-print-proof-preflight-0.1.0.zip --activate</code>, then <code>wp plugin is-active bakerysoft-print-proof-preflight</code> in the target store.</li>
+<li>Open <strong>Print proofs → Setup, retention and diagnostics</strong>. Check <strong>Private file storage</strong>, <strong>JPEG / PNG analyzer</strong> and <strong>PDF geometry analyzer</strong> before accepting files. A missing analysis capability means the affected check must withhold production.</li>
+<li>Run one complete synthetic order through the steps below and compare the final download with the original. On macOS run <code>shasum -a 256</code> on each file.</li></ol>
+<p>For rollback, pause new uploads, take a coordinated database and private-file snapshot, then deactivate the plugin. Keep the snapshots access-controlled. Reinstall a known-compatible version in staging and verify restore, current approval bindings and file access before returning it to service. A filesystem-only rollback can leave the database referring to a different revision.</p>
+</section>
+<section id="setup"><h2>Set up one print line</h2>
+<p>A store manager configures print rules. For separately scoped staff, create WordPress users with the <strong>Print proof reviewer</strong> and <strong>Print production operator</strong> roles and assign each operator to the appropriate line. Choose a fixed-size product and configure width, height, page count and the minimum effective resolution. For an A5 portrait rehearsal use 148 × 210 mm, one page and 300 PPI. Give each separately printed design its own order line. In <strong>Print proofs → Setup, retention and diagnostics</strong>, use <strong>Open Products</strong>. Enable the specification on the simple product or exact variation. The saved line retains its order-time rules when you edit the catalog later.</p>
+<p>Place a synthetic order through WooCommerce and record payment on the private store. A paid, eligible order in processing can enter the artwork flow. In <strong>My Account → Orders</strong> open the customer’s order and find the print line. Check the order number, item and requested dimensions. Open <strong>Upload artwork</strong>, choose a synthetic file and select <strong>Submit artwork</strong>. Staff open the matching line in <strong>Print proofs</strong>. A manager uses <strong>Assign line staff</strong> to enter the reviewer and production operator user IDs from WordPress Users.</p>
+</section>
+<section id="check"><h2>Read the mechanical check</h2>
+<dl><dt>JPEG and PNG</dt><dd>The ordered physical size determines effective resolution. Divide each pixel dimension by the corresponding printed dimension in inches. The lower axis must meet the threshold. At A5, 1,749 × 2,481 px yields just over 300 PPI. Changing a file's DPI label leaves the available pixels unchanged.</dd>
+<dt>PDF</dt><dd>The local check measures supported page count and trim geometry. It needs clear, consistent page boxes and orientation. Ask for a corrected export when dimensions or page count are wrong. When declared boxes conflict or analysis is unavailable, keep the file out of production and review the stated reason.</dd>
+<dt>What remains with the print shop</dt><dd>Review color, bleed suitability, fonts, embedded image quality and the visual proof using the shop's normal print process. A passed geometry check alone cannot establish production approval.</dd></dl>
+</section>
+<section id="proof"><h2>Proof the current artwork</h2>
+<ol><li>In <strong>Print proofs</strong>, the assigned reviewer opens the print line and reads its current revision, report and state. Select <strong>Inspect private attachment</strong> and check the exact artwork and rules.</li>
+<li>Choose <strong>Issue proof for v1</strong> (the number follows the file revision). The customer opens <strong>Open proof attachment</strong>, checks the exact file and either checks the approval confirmation and selects <strong>Confirm approval</strong>, or uses <strong>Request changes</strong>. Staff must keep buyer and production decisions separate.</li>
+<li>For a revision, upload corrected artwork and repeat checks, proof and approval. The first approval covers its original revision only.</li>
+<li>The assigned production operator reopens the current line and selects <strong>Download production file</strong> for the approved revision. The server checks order eligibility, current file, result and matching acceptance again. Verify the downloaded bytes against the approved artwork hash. A locally saved copy remains under the shop's control.</li></ol>
+</section>
+<section id="support"><h2>Resolve an issue</h2>
+<h3>The customer cannot open a proof</h3><p>Check the order, intended customer, line and current revision. Ask the customer to sign into the correct account or use the current authorized access for this job. On a guest order, an authorized reviewer uses <strong>Guest access</strong> to create a fresh private upload or proof link for the right purpose and current revision. Transfer it using the shop’s authorized private channel. Never forward one customer's private link to another.</p>
+<h3>A PDF remains in review</h3><p>Read the report reason. Compare the order's page count and trim dimensions with the export. If the host lacks its configured parser, ask the host administrator to restore that capability. Once diagnostics confirm recovery, an assigned reviewer can confirm the analyzer is available and select <strong>Recheck this revision</strong> on the held file. This remeasures the same stored bytes. A passing result still requires a new proof and approval. If the file itself is unsupported or ambiguous, request a permitted replacement. Keep ambiguous jobs withheld until the current revision can satisfy the workflow.</p>
+<h3>Approval exists but production is withheld</h3><p>Inspect the revision on the approval and the current file. A replacement or a change in order eligibility can invalidate earlier approval. Review <strong>Line history</strong> in the print desk. Confirm the order remains paid and eligible and the production account has its required role. Recheck, issue a fresh proof and obtain a new decision when the current file requires them.</p>
+<h3>What to include in a support report</h3><p>Record plugin, WordPress, WooCommerce and PHP versions, HPOS mode, server type, public status/error text, synthetic steps and the expected state. Use a synthetic sample or a redacted screenshot. Keep artwork, guest links, customer details, server paths, logs with secrets and credentials out of the report. For delivery issues, inspect the notification transport state in the print line. A transport acceptance does not establish inbox receipt. After correcting the transport, use <strong>Retry notification</strong> when offered. Support for the plugin covers the documented workflow. Print output, carrier, hosting and payment disputes belong to the corresponding provider.</p>
+</section>
+<section id="privacy"><h2>Protect files and recover safely</h2>
+<p>In <strong>Setup, retention and diagnostics</strong>, set <strong>Inactive artwork retention in days</strong> from 1 to 365 (default 90) and save. Closed orders expire after that period or 30 days, whichever is shorter. Superseded files expire after seven days. Keep the store’s scheduled jobs running. To purge an individual job, the manager can use <strong>Erase line artwork</strong> and confirm; the WooCommerce order remains. Permanent removal closes this print line for later uploads and proof delivery. Deactivation retains stored records and withdraws the authority of earlier proofs and guest links. After every reactivation, reissue any needed guest access, inspect the current revision and obtain fresh proof acceptance before production. The uninstall purge option is off by default. Verify backup/restore before selecting permanent removal. Restrict artwork and proofs to the customer and authorized staff for their specific job. Apply equivalent access controls and retention limits to backups, exports and staff downloads. Review your host, mail and backup processors when setting a retention notice. Removal from the live store cannot recall earlier downloads or remove external backups.</p>
+<p>Before restoring, pause uploads and proof delivery. Restore the database, private file tree and configuration from a consistent point. Reconcile restored hashes, revisions, approvals and any access that has expired, changed owners or been revoked since the snapshot. Resume only after a synthetic hold, approval, download and removal behave as expected.</p>
+</section>
+<section id="files"><h2>Version and notices</h2><p>Keep the version, archive digest and installation environment with the support record. The download includes the change history, GPL license text and source and dependency notices.</p></section>
+</main></div><footer>Bakerysoft Print Proof &amp; Preflight · Store handbook</footer>
+</body></html>
