@@ -1,0 +1,105 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "bakerysoft-print-proof-preflight",
+      "name": "bakerysoft-print-proof-preflight",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-or-later"
+          }
+        }
+      ],
+      "description": "Private evaluation. No vendored executable third-party runtime packages. The archive manifest records the digest of each plugin and documentation file."
+    }
+  },
+  "components": [
+    {
+      "type": "framework",
+      "bom-ref": "wordpress",
+      "name": "WordPress",
+      "version": "7.2",
+      "scope": "required",
+      "description": "Host-provided dependency; version observed in the reference Apache demo. Supplied independently of the plugin archive.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://wordpress.org/download/releases/"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "woocommerce",
+      "name": "WooCommerce",
+      "version": "11.3.1",
+      "scope": "required",
+      "description": "Host-provided dependency; version observed in the reference Apache demo. Supplied independently of the plugin archive.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://developer.woocommerce.com/releases/"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "php",
+      "name": "PHP CLI and web SAPI",
+      "version": "8.3.37",
+      "scope": "required",
+      "description": "Host-provided dependency; version observed in the reference Apache demo. Supplied independently of the plugin archive.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.php.net/releases/"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "prlimit",
+      "name": "util-linux prlimit",
+      "version": "2.41.5",
+      "scope": "required",
+      "description": "Host-provided dependency; version observed in the reference Apache demo. Supplied independently of the plugin archive.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/util-linux/util-linux"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "qpdf",
+      "name": "qpdf",
+      "version": "12.2.0",
+      "scope": "optional",
+      "description": "Host-provided dependency; version observed in the reference Apache demo. Supplied independently of the plugin archive.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://qpdf.readthedocs.io/"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "bakerysoft-print-proof-preflight",
+      "dependsOn": [
+        "wordpress",
+        "woocommerce",
+        "php",
+        "prlimit",
+        "qpdf"
+      ]
+    }
+  ]
+}
