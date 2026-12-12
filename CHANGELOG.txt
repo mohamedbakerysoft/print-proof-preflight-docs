@@ -1,7 +1,8 @@
 Bakerysoft Print Proof & Preflight for WooCommerce
-0.1.0 | 10 December 2026 | Internal evaluation
+0.1.0 | 12 December 2026 | Initial release candidate
 
-Initial evaluation of per-line print rules, private artwork revisions, mechanical
+Initial version of per-line print rules, private artwork revisions, mechanical
 file checks, proof decisions and gated production delivery on a WooCommerce
-store. The accompanying private run record identifies exercised configurations,
-observed results and outstanding limitations. This version is unlisted.
+store. Includes documented host requirements and private guest access with a
+manual code fallback. Distribution and marketplace availability are separate
+from the version number.
