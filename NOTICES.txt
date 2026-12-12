@@ -1,9 +1,10 @@
 Bakerysoft Print Proof & Preflight for WooCommerce 0.1.0
-Internal evaluation distribution record
+Development provenance and software notices
 
-The plugin, interface, handbook and private evaluation materials were produced
-in this project with substantial AI assistance. The prospective marketplace
-source-production method remains under review for external distribution.
+The plugin, interface and handbook were developed in this project with
+substantial AI assistance under author direction. This source-production
+method remains subject to the rules of each distribution channel. The
+preparation of a release candidate does not establish marketplace eligibility.
 
 The plugin header declares GPL-2.0-or-later. The GPL version 2 text is included
 in GPL-2.0.txt. The marketplace eligibility decision is separate from the
