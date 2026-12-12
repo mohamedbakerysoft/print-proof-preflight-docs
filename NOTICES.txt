@@ -1,0 +1,37 @@
+Bakerysoft Print Proof & Preflight for WooCommerce 0.1.0
+Internal evaluation distribution record
+
+The plugin, interface, handbook and private evaluation materials were produced
+in this project with substantial AI assistance. The prospective marketplace
+source-production method remains under review for external distribution.
+
+The plugin header declares GPL-2.0-or-later. The GPL version 2 text is included
+in GPL-2.0.txt. The marketplace eligibility decision is separate from the
+software license.
+
+Host-provided components are installed and updated by the store administrator.
+They are external to the package. Consult the license and version information
+shipped by the supplier of the exact installed build.
+
+WordPress | WordPress contributors | GPL-2.0-or-later
+https://wordpress.org/about/license/
+
+WooCommerce | WooCommerce contributors | GPL-3.0-or-later
+https://github.com/woocommerce/woocommerce/blob/11.3.1/plugins/woocommerce/license.txt
+
+PHP CLI and the PHP GD extension | The PHP Group and contributors
+PHP licensing depends on the exact major version and components of the host
+build. GD/libgd and image codecs have their own notices in the host packages.
+https://www.php.net/license/ | https://libgd.github.io/pages/license.html
+
+qpdf | qpdf contributors | Apache-2.0 for the 12.x utility
+Host-provided local executable for supported PDF geometry.
+https://github.com/qpdf/qpdf/blob/v12.2.0/LICENSE.txt
+
+prlimit | util-linux contributors | GPL-2.0-or-later for the prlimit utility
+External resource limiter on supported hosts.
+https://github.com/util-linux/util-linux/blob/master/sys-utils/prlimit.c
+
+Private demo media, case correspondence, evidence sheets, test tools and the
+WordPress/WooCommerce host applications belong outside the installable ZIP.
+Keep any required license and attribution notices with the corresponding files.
