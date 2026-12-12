@@ -15,7 +15,7 @@
           }
         }
       ],
-      "description": "Private evaluation. No vendored executable third-party runtime packages. The archive manifest records the digest of each plugin and documentation file."
+      "description": "Release candidate. No vendored executable third-party runtime packages. The archive manifest records the digest of each plugin and documentation file."
     }
   },
   "components": [
